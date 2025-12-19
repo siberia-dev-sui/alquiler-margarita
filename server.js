@@ -32,7 +32,13 @@ app.use((req, res) => {
     res.status(404).sendFile(path.join(__dirname, 'src', 'index.html')); // Fallback al home
 });
 
-app.listen(PORT, () => {
-    console.log(`🚀 Servidor Vanilla Fidelity corriendo en http://localhost:${PORT}`);
-    console.log(`📁 Sirviendo archivos desde: ${path.join(__dirname, 'src')}`);
-});
+// Condicional para evitar que app.listen bloquee el despliegue en Vercel
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`🚀 Servidor Vanilla Fidelity corriendo en http://localhost:${PORT}`);
+        console.log(`📁 Sirviendo archivos desde: ${path.join(__dirname, 'src')}`);
+    });
+}
+
+// Exportar app para Vercel
+module.exports = app;
